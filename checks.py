@@ -228,7 +228,7 @@ def check_iam_password_policy(session):
 
 def check_iam_user_mfa(session):
     """
-    IAM USERS WITH CONSOLE PASSWORD BUT NO MFA — HIGH
+    IAM USERS WITH CONSOLE PASSWORD BUT NO MFA; HIGH
     CIS 1.10: Console users without MFA are one phished password from account compromise.
     """
     findings = []
@@ -380,7 +380,7 @@ def check_iam_wildcard_trust(session):
                             "resource": f"iam::role:{role['RoleName']}",
                             "check": "iam_wildcard_trust_policy",
                             "severity": "CRITICAL",
-                            "detail": f"Role {role['RoleName']} trust policy uses Principal: '*' — assumable by anyone.",
+                            "detail": f"Role {role['RoleName']} trust policy uses Principal: '*': assumable by anyone.",
                             "remediation": "Restrict Principal to specific AWS accounts, services, or ARNs. Add Condition constraints if cross-account access is required.",
                         })
     except Exception:
@@ -472,7 +472,7 @@ def check_cloudtrail_log_validation(session):
                     "resource": f"cloudtrail:{trail.get('Name', 'unnamed')}",
                     "check": "cloudtrail_log_validation_disabled",
                     "severity": "HIGH",
-                    "detail": f"Trail {trail.get('Name')} has log file validation disabled — logs can be tampered with undetected.",
+                    "detail": f"Trail {trail.get('Name')} has log file validation disabled: logs can be tampered with undetected.",
                     "remediation": "Enable log file validation: aws cloudtrail update-trail --name <name> --enable-log-file-validation",
                 })
     except Exception:

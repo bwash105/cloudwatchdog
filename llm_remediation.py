@@ -11,9 +11,9 @@ SYSTEM_PROMPT = (
     "Given an AWS security finding, return a JSON remediation playbook with exactly "
     "these four fields:\n"
     "  - immediate_steps: ordered list of AWS CLI commands or console steps to fix now\n"
-    "  - verification: single string — how to confirm the fix worked\n"
+    "  - verification: single string: how to confirm the fix worked\n"
     "  - long_term_controls: list of preventive controls to stop recurrence (SCP, Config rule, policy)\n"
-    "  - blast_radius: single string — what an attacker could do if this finding is not fixed\n\n"
+    "  - blast_radius: single string: what an attacker could do if this finding is not fixed\n\n"
     "Return only valid JSON. No prose outside the JSON object."
 )
 
@@ -32,7 +32,7 @@ def _build_playbook_prompt(finding: dict) -> str:
 def enrich_with_playbooks(findings: list[dict], api_key: str) -> list[dict]:
     """
     Add 'playbook' field to each finding via Claude Haiku.
-    Caches by check name — one API call per unique check type.
+    Caches by check name: one API call per unique check type.
     """
     client = anthropic.Anthropic(api_key=api_key)
     cache: dict[str, dict] = {}

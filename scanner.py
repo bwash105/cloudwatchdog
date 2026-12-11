@@ -1,4 +1,4 @@
-"""CloudWatchdog — AWS Cloud Security Posture Monitor."""
+"""CloudWatchdog: AWS Cloud Security Posture Monitor."""
 
 import argparse
 import os
@@ -19,7 +19,7 @@ def run_scan(
 ) -> tuple[list[dict], dict]:
     session = boto3.Session(profile_name=profile, region_name=region)
 
-    print(f"\n🔍 CloudWatchdog — AWS Security Posture Scan")
+    print(f"\n🔍 CloudWatchdog: AWS Security Posture Scan")
     print(f"   Region: {region} | Profile: {profile or 'default'}")
     print(f"   Time: {datetime.now(timezone.utc).isoformat()}\n")
 

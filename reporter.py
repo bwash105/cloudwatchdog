@@ -1,4 +1,4 @@
-"""CloudWatchdog output rendering — terminal, JSON, HTML."""
+"""CloudWatchdog output rendering: terminal, JSON, HTML."""
 
 import html
 import json
@@ -20,7 +20,7 @@ def print_report(findings: list[dict], compliance_scores: dict) -> None:
         severity_counts[sev] = severity_counts.get(sev, 0) + 1
 
     print("\n" + "═" * 60)
-    print("CLOUDWATCHDOG — SECURITY POSTURE REPORT")
+    print("CLOUDWATCHDOG: SECURITY POSTURE REPORT")
     print("═" * 60)
 
     if not findings:
@@ -218,7 +218,7 @@ def write_html_report(
 </head>
 <body>
   <div class="wrap">
-    <h1>CloudWatchdog — Security Posture Report</h1>
+    <h1>CloudWatchdog: Security Posture Report</h1>
     <div class="meta">
       Scan time: {html.escape(scan_time)}<br>
       Region: {html.escape(region)} | Profile: {html.escape(profile or "default")}<br>
