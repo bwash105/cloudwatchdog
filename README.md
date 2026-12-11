@@ -4,6 +4,8 @@ Open-source CSPM tool. Scans an AWS account for 20 common misconfigurations, ran
 
 Design rationale (why these checks, how severity works, what's next): **[DESIGN.md](DESIGN.md)**. Decision log: [docs/PRODUCT_DECISIONS.md](docs/PRODUCT_DECISIONS.md). Sample report: [examples/](examples/).
 
+![CloudWatchdog HTML report showing two medium findings with remediation steps](docs/report-screenshot.png)
+
 ## What It Detects
 
 | Check | Severity | CIS Benchmark | Security+ Domain |
@@ -52,7 +54,7 @@ python scanner.py my-profile us-east-1 --llm  # full options
 
 ## Sample Output
 
-Terminal scan (11 checks, findings sorted by severity):
+Terminal scan from the v1 check set, findings sorted by severity:
 
 ```
 🔍 CloudWatchdog: AWS Security Posture Scan
@@ -84,16 +86,12 @@ Findings: 2 total
    Remediation:  Enable VPC Flow Logs to CloudWatch Logs or S3 for all VPCs.
 ```
 
-HTML dashboard (opens in browser after each scan):
-
-![CloudWatchdog security posture report](docs/report-screenshot.png)
-
 ## Product Design Notes
 
-The detection schema is a PM artifact. Key product decisions made:
+Key product decisions:
 
 1. **Scope**: AWS only (v1). Why: largest market share, richest API surface, most documented misconfigs.
-2. **11 checks**: prioritized by CVSS severity + frequency in real-world breaches. Public S3 + root key = responsible for majority of high-profile cloud incidents.
+2. **20 checks**: prioritized by CVSS severity + frequency in real-world breaches. Public S3 + root key = responsible for majority of high-profile cloud incidents.
 3. **Remediation-first output**: every finding includes a concrete remediation step. Most CSPM tools show you what's wrong without telling you what to do: this is the UX gap.
 4. **JSON output**: enables integration into CI/CD, Slack alerts, ticketing systems.
 
